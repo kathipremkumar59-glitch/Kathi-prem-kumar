@@ -24,7 +24,7 @@ import { AuthScreen } from "./AuthScreen";
 import { ChatPanel } from "./ChatPanel";
 import { KathiLogo } from "./KathiLogo";
 import { ProfilePanel } from "./ProfilePanel";
-import { AVAILABLE_MODELS } from "@/lib/ai/models";
+import { AVAILABLE_MODELS, MODEL_GROUPS } from "@/lib/ai/models";
 import { LANGUAGES, t } from "@/lib/i18n";
 import type {
   AppSettings,
@@ -462,12 +462,16 @@ export function WorkspaceShell({
               <select
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value)}
-                className="text-xs sm:text-sm font-medium bg-[var(--bg-app)] border border-[var(--border-subtle)] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[var(--accent)] max-w-[190px] sm:max-w-none"
+                className="text-xs sm:text-sm font-medium bg-[var(--bg-app)] border border-[var(--border-subtle)] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[var(--accent)] max-w-[210px] sm:max-w-[290px]"
               >
-                {AVAILABLE_MODELS.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.label}
-                  </option>
+                {MODEL_GROUPS.map((group) => (
+                  <optgroup key={group} label={group}>
+                    {AVAILABLE_MODELS.filter((m) => m.group === group).map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.label} · {m.badge}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             ) : (

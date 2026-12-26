@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { estimateCostUsd, getActiveAIProvider } from "@/lib/ai";
+import { estimateCostUsd, resolveAIProvider } from "@/lib/ai";
 import { getCurrentUser } from "@/lib/auth/session";
 import { db } from "@/lib/db/store";
 import { getLanguageSystemInstruction } from "@/lib/i18n";
@@ -195,13 +195,17 @@ export async function POST(request: Request) {
           throw new Error("Simulated AI provider outage for refund verification");
         }
 
-        const provider = await getActiveAIProvider();
+        const resolved = await resolveAIProvider({
+          requestedModel: targetModel,
+        });
+        const provider = resolved.provider;
         providerName = provider.name;
+        const effectiveModel = resolved.model;
 
         for await (const chunk of provider.streamChat({
           messages: turns,
           systemInstruction,
-          model: targetModel,
+          model: effectiveModel,
           enableSearch: Boolean(body.enableSearch),
           imageBase64: body.imageBase64,
           imageMimeType: body.imageMimeType,
