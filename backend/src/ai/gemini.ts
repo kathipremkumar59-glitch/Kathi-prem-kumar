@@ -34,13 +34,11 @@ function createClient(apiKeyOverride?: string, apiVersion?: "v1" | "v1beta") {
 
 export const geminiModels = [
   { id: "gemini-helium", label: "Gemini Helium (Fast Default)", capability: "chat,vision,search" },
-  { id: "gemini-4-neon", label: "Gemini 4 Neon (Frontier Fast)", capability: "chat,vision,reasoning,search" },
-  { id: "gemini-4-carbon", label: "Gemini 4 Carbon (Deep Coding & Reasoning)", capability: "chat,vision,coding,reasoning" },
+  { id: "gemini-4-neon", label: "Gemini 4 Neon (Frontier Fast)", capability: "chat,vision,reasoning" },
+  { id: "gemini-4-carbon", label: "Gemini 4 Carbon (Deep Frontier Reasoning)", capability: "chat,vision,coding,reasoning" },
   { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite (Ultra Fast)", capability: "chat,high-throughput" },
-  { id: "gemma-4-31b-it", label: "Gemma 4 31B (Open Weights)", capability: "chat,coding" },
-  { id: "gemini-nano-banana-2.1", label: "Nano Banana 2.1 (Image Gen & Edit)", capability: "image-gen" },
-  { id: "gemini-3.8-flash-lite-tts", label: "Gemini 3.8 Flash-Lite TTS (Voice)", capability: "tts" },
-  { id: "gemini-transcribe-1", label: "Gemini Transcribe 1 (Speech to Text)", capability: "stt" },
+  { id: "gemini-nano-banana-2.1", label: "Nano Banana 2.1 (Image Gen)", capability: "image-gen" },
+  { id: "gemini-3.8-flash-tts", label: "Gemini 3.8 Flash TTS (Voice)", capability: "tts" },
 ];
 
 export const geminiService = {

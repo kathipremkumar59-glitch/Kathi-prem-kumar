@@ -27,15 +27,12 @@ function createClient(apiKeyOverride?: string) {
 }
 
 export const openaiModels = [
-  { id: "gpt-4.1", label: "GPT-4.1 (Flagship Coding & Reasoning)", capability: "chat,coding,vision,reasoning" },
-  { id: "gpt-4.1-mini", label: "GPT-4.1 Mini (Fast & Smart)", capability: "chat,coding,vision" },
-  { id: "gpt-4o", label: "GPT-4o (Flagship Multimodal)", capability: "chat,vision,reasoning" },
   { id: "gpt-4o-mini", label: "GPT-4o Mini (Fast Default)", capability: "chat,vision" },
-  { id: "o4-mini", label: "OpenAI o4-mini (Next-Gen Reasoning)", capability: "reasoning,coding" },
-  { id: "o3-mini", label: "OpenAI o3-mini (Math & Code Reasoning)", capability: "reasoning,coding" },
+  { id: "gpt-4o", label: "GPT-4o (Flagship Multimodal)", capability: "chat,vision,reasoning" },
+  { id: "gpt-4.1", label: "GPT-4.1 (Advanced Coding & Instruction)", capability: "chat,coding,vision" },
+  { id: "o3-mini", label: "OpenAI o3-mini (Reasoning)", capability: "reasoning,coding" },
   { id: "gpt-image-1", label: "GPT Image 1 (Image Gen)", capability: "image-gen" },
   { id: "tts-1", label: "OpenAI TTS-1 (Voice)", capability: "tts" },
-  { id: "whisper-1", label: "OpenAI Whisper-1 (Speech to Text)", capability: "stt" },
 ];
 
 export const openaiService = {

@@ -11,15 +11,6 @@ export interface CloudAiInput {
   apiKeyOverride?: string;
 }
 
-export const cloudAiModels = [
-  { id: "anthropic/claude-3.7-sonnet", label: "Claude 3.7 Sonnet (Cloud Pro)", capability: "chat,coding,reasoning" },
-  { id: "deepseek/deepseek-r1", label: "DeepSeek R1 (Cloud Reasoning)", capability: "chat,coding,reasoning" },
-  { id: "deepseek/deepseek-chat", label: "DeepSeek V3 (Cloud Chat & Code)", capability: "chat,coding" },
-  { id: "meta-llama/llama-3.3-70b-instruct", label: "Llama 3.3 70B (Cloud Open)", capability: "chat,coding" },
-  { id: "qwen/qwen-2.5-coder-32b-instruct", label: "Qwen 2.5 Coder 32B (Code Specialist)", capability: "coding,chat" },
-  { id: "mistralai/mistral-large", label: "Mistral Large (Multilingual)", capability: "chat,coding" },
-];
-
 /**
  * Generic Cloud AI Connector
  * Supports OpenRouter, Azure OpenAI, Vertex AI OpenAI-compat, Groq, Together, Ollama, and custom vLLM servers.
