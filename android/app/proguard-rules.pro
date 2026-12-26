@@ -1,0 +1,2 @@
+-keep class com.kathi.jarvisx1.model.** { *; }
+-dontwarn org.json.**
