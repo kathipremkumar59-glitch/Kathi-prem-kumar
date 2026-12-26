@@ -1,6 +1,6 @@
 import { geminiService, geminiModels } from "./gemini.js";
 import { openaiService, openaiModels } from "./openai.js";
-import { cloudAiService } from "./cloudAi.js";
+import { cloudAiService, cloudAiModels } from "./cloudAi.js";
 import { diaryLogger } from "../core/logger.js";
 import { db } from "../store/database.js";
 
@@ -35,7 +35,7 @@ export interface UnifiedChatResponse {
 }
 
 /**
- * Kathi AI v2.0 Cloud AI Orchestrator
+ * Kathi AI v3.0 Cloud AI Orchestrator
  * Automatically routes across Gemini AI, OpenAI, and Cloud AI with zero-downtime failover.
  */
 export const aiOrchestrator = {
@@ -62,8 +62,9 @@ export const aiOrchestrator = {
         },
         {
           id: "cloud",
-          name: "Custom Cloud AI (OpenRouter / Vertex / Azure / vLLM)",
+          name: "Custom Cloud AI (OpenRouter / Groq / DeepSeek / Claude / Llama)",
           configured: cloudAiService.isConfigured(),
+          models: cloudAiModels,
         },
       ],
     };
