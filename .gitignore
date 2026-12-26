@@ -1,0 +1,25 @@
+# Environment Variables & Secrets (Pillar 5)
+.env
+.env.local
+.env.*.local
+*.jks
+*.keystore
+local.properties
+
+# Node / Backend
+node_modules/
+backend/dist/
+backend/data/logs/*.jsonl
+backend/data/backups/*.json
+backend/data/db.json
+
+# Android Build
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+*.iml
+
+# OS / Misc
+.DS_Store
+Thumbs.db
